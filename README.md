@@ -7,6 +7,10 @@
 ---
 Baixe o `.apk` na página de [Releases](../../releases) e dê dois cliques.
 
+## ⚠️ Antes de treinar
+
+Este app não substitui um profissional de saúde ou de educação física. Antes de começar, converse com um deles, ainda mais se você tem dor, lesão, doença, está grávida ou ficou muito tempo parado. Pare se sentir dor, tontura ou falta de ar. As calorias são só uma estimativa.
+
 ## 📱 Demo
 
 Abra o `index.html` no navegador do celular e adicione à tela inicial para usar como app.
@@ -229,7 +233,8 @@ MIT License — use, modifique e distribua à vontade.
 
 - **Imagens:** [Unsplash](https://unsplash.com) (licença gratuita)
 - **Fontes:** [Google Fonts](https://fonts.google.com)
-- **Ícones:** Emojis nativos
+- **Ícone do app:** [Icons8](https://icons8.com)
+- **Demais ícones:** Emojis nativos
 
 ---
 
