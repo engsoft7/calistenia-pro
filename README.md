@@ -225,7 +225,7 @@ const WORKOUTS = {
 
 ## 📄 Licença
 
-MIT License — use, modifique e distribua à vontade.
+MIT License, no arquivo [LICENSE](LICENSE). Vale para o código. As imagens (Unsplash), as fontes (Google Fonts) e o ícone (Icons8) são carregados dos sites deles e seguem as licenças deles.
 
 ---
 
