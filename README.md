@@ -5,7 +5,7 @@
 ![Banner](https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&h=300&fit=crop&q=80)
 
 ---
-Baixe o `.apk` na página de [Releases](../../releases) e dê dois cliques.
+Baixe o `.apk` na página de [Releases](../../releases) e toque nele no celular para instalar.
 
 ## ⚠️ Antes de treinar
 
@@ -13,7 +13,7 @@ Este app não substitui um profissional de saúde ou de educação física. Ante
 
 ## 📱 Demo
 
-Abra o `index.html` no navegador do celular e adicione à tela inicial para usar como app.
+Abra [engsoft7.github.io/calistenia-pro](https://engsoft7.github.io/calistenia-pro/) no navegador do celular e adicione à tela inicial para usar como app.
 
 ---
 
@@ -56,6 +56,8 @@ Abra o `index.html` no navegador do celular e adicione à tela inicial para usar
 | 🔥 Intermediário | 6 semanas | 4× por semana |
 | ⚡ Avançado | 8 semanas | 5× por semana |
 
+Toque em qualquer dia do programa para treinar. O dia feito ganha um ✓.
+
 ### ⏱️ Treino Ativo
 - Cronômetro em tempo real
 - Controle de séries com barra de progresso visual
@@ -67,7 +69,7 @@ Abra o `index.html` no navegador do celular e adicione à tela inicial para usar
 ### 📈 Progresso
 - Streak de dias consecutivos
 - Gráfico de atividade dos últimos 7 dias
-- Barras de músculos mais trabalhados
+- Barras de músculos mais trabalhados (séries feitas em cada grupo)
 - **8 conquistas** (achievements) desbloqueáveis
 - Dados salvos no `localStorage` do navegador
 
@@ -78,7 +80,7 @@ Abra o `index.html` no navegador do celular e adicione à tela inicial para usar
 ### Opção 1 — Navegador (mais simples)
 ```bash
 # Clone o repositório
-git clone https://github.com/seu-usuario/calistenia-pro.git
+git clone https://github.com/engsoft7/calistenia-pro.git
 
 # Abra o arquivo no navegador
 open index.html
@@ -133,6 +135,7 @@ calistenia-pro/
 │
 ├── index.html       ← App completo (HTML + CSS + JS em um arquivo)
 ├── manifest.json    ← Configuração PWA (ícone, nome, cores)
+├── testes/          ← Testes do progresso e dos cronômetros (node testes/progresso.test.js)
 └── README.md        ← Este arquivo
 ```
 
@@ -159,7 +162,7 @@ calistenia-pro/
 | JavaScript (Vanilla) | Lógica, estado, navegação |
 | localStorage | Persistência dos dados de progresso |
 | PWA (manifest.json) | Instalação no celular |
-| Unsplash API | Imagens dos exercícios |
+| Unsplash | Imagens dos exercícios |
 | Google Fonts | Bebas Neue + Barlow |
 
 ---
@@ -242,6 +245,6 @@ MIT License, no arquivo [LICENSE](LICENSE). Vale para o código. As imagens (Uns
 
 Feito com 💪 para quem treina em casa
 
-**[⭐ Star no GitHub](https://github.com/seu-usuario/calistenia-pro)** · **[🌐 Ver Demo](https://seu-usuario.github.io/calistenia-pro)**
+**[⭐ Star no GitHub](https://github.com/engsoft7/calistenia-pro)** · **[🌐 Ver Demo](https://engsoft7.github.io/calistenia-pro/)**
 
 </div>
