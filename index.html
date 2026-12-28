@@ -2,12 +2,15 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080810">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>CALISTENIA PRO</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -238,6 +241,7 @@ nav {
   display:inline-flex; align-items:center; gap:6px;
   background:var(--s2); border:1px solid var(--border);
   border-radius:10px; padding:8px 12px; margin:0 6px 6px 0; font-size:13px; font-weight:700;
+  font-family:'Barlow',sans-serif; cursor:pointer;
 }
 
 /* ═══════════════════════════════
@@ -446,7 +450,7 @@ nav {
       </div>
     </div>
 
-    <div style="font-size:11px;line-height:1.6;color:var(--muted);padding:14px;text-align:center;">Fotos: <a href="https://unsplash.com" target="_blank" rel="noopener" style="color:inherit;">Unsplash</a> · Ícone: <a href="https://icons8.com" target="_blank" rel="noopener" style="color:inherit;">Icons8</a> · Fontes: Bebas Neue e Barlow (licença SIL OFL)</div>
+    <div style="font-size:11px;line-height:1.6;color:var(--muted);padding:14px;text-align:center;">Fotos: <a href="https://unsplash.com" target="_blank" rel="noopener" style="color:inherit;">Unsplash</a> · Fontes: Bebas Neue e Barlow (licença SIL OFL)</div>
   </div>
 
   <!-- ══ EXERCISES ══ -->
@@ -464,7 +468,7 @@ nav {
     <div class="detail-hero" id="dh">
       <img id="d-img" src="" alt="" style="width:100%;height:290px;object-fit:cover;display:block;">
       <div class="detail-fade"></div>
-      <button class="back-btn" onclick="goBack()">←</button>
+      <button class="back-btn" onclick="goBack()" aria-label="Voltar">←</button>
     </div>
     <div class="detail-body">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:5px;">
@@ -515,7 +519,7 @@ nav {
       <div class="bar-chart" id="week-chart"></div>
     </div>
     <div class="card">
-      <div style="font-size:10px;color:var(--muted);letter-spacing:2px;margin-bottom:14px;">💪 MÚSCULOS MAIS TRABALHADOS</div>
+      <div style="font-size:10px;color:var(--muted);letter-spacing:2px;margin-bottom:14px;">💪 MÚSCULOS MAIS TRABALHADOS (SÉRIES)</div>
       <div id="muscle-bars"></div>
     </div>
     <div class="sec">CONQUISTAS</div>
@@ -529,10 +533,10 @@ nav {
 
 <!-- NAV -->
 <nav>
-  <button class="nb on" id="nb-home"      onclick="nav('home')"><span class="ni">🏠</span><span class="nl">Início</span></button>
-  <button class="nb"    id="nb-exercises" onclick="nav('exercises')"><span class="ni">💪</span><span class="nl">Exercícios</span></button>
-  <button class="nb"    id="nb-programs"  onclick="nav('programs')"><span class="ni">📅</span><span class="nl">Programas</span></button>
-  <button class="nb"    id="nb-progress"  onclick="nav('progress')"><span class="ni">📈</span><span class="nl">Progresso</span></button>
+  <button class="nb on" id="nb-home"      onclick="nav('home')"><span class="ni" aria-hidden="true">🏠</span><span class="nl">Início</span></button>
+  <button class="nb"    id="nb-exercises" onclick="nav('exercises')"><span class="ni" aria-hidden="true">💪</span><span class="nl">Exercícios</span></button>
+  <button class="nb"    id="nb-programs"  onclick="nav('programs')"><span class="ni" aria-hidden="true">📅</span><span class="nl">Programas</span></button>
+  <button class="nb"    id="nb-progress"  onclick="nav('progress')"><span class="ni" aria-hidden="true">📈</span><span class="nl">Progresso</span></button>
 </nav>
 </div><!-- /#app -->
 
@@ -544,7 +548,7 @@ nav {
     <img id="w-img" src="" alt="" onerror="this.style.background='var(--s2)'">
     <div class="w-hero-fade"></div>
     <div class="w-topbar">
-      <button onclick="quitWorkout()" style="background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.18);color:#fff;width:42px;height:42px;border-radius:12px;font-size:18px;cursor:pointer;backdrop-filter:blur(8px);">✕</button>
+      <button onclick="quitWorkout()" aria-label="Sair do treino" style="background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.18);color:#fff;width:42px;height:42px;border-radius:12px;font-size:18px;cursor:pointer;backdrop-filter:blur(8px);">✕</button>
       <div style="background:rgba(0,0,0,.65);padding:7px 16px;border-radius:20px;backdrop-filter:blur(8px);">
         <span style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--orange);" id="w-timer">00:00</span>
       </div>
@@ -787,11 +791,55 @@ const PROGRAMS = [
    STATE
 ════════════════════════════════ */
 const CATS = ['Todos','Peito','Costas','Pernas','Core','Ombros','Tríceps','Full Body','Lombar'];
-let stats     = JSON.parse(localStorage.getItem('cali_stats') || '{"streak":0,"workouts":0,"minutes":0,"kcal":0,"weekly":[0,0,0,0,0,0,0]}');
+let stats     = loadStats();
 let curScreen = 'home';
 let prevScr   = 'home';
 let activeWkt = null;
-let wStep=0, wSet=1, wTimer=0, wIv=null, rIv=null, rTotal=60;
+let wStep=0, wSet=1, wTimer=0, wStart=0, wIv=null, rIv=null, rTick=null;
+
+/* ════════════════════════════════
+   PROGRESSO SALVO
+   days: treinos por data ('2026-12-27': 1)
+   sets: séries feitas por categoria
+   prog: dias de programa concluídos ('1-0' = programa 1, 1º dia)
+   best: maior sequência de dias já alcançada
+════════════════════════════════ */
+function emptyStats() {
+  return { workouts:0, minutes:0, kcal:0, days:{}, sets:{}, prog:{}, best:0, star:false };
+}
+function loadStats() {
+  let old = null;
+  try { old = JSON.parse(localStorage.getItem('cali_stats')); } catch (e) { /* dado corrompido: começa do zero */ }
+  const s = emptyStats();
+  if (!old || typeof old !== 'object') return s;
+  const num = v => Number.isFinite(v) && v > 0 ? v : 0;
+  const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+  s.workouts = num(old.workouts); s.minutes = num(old.minutes); s.kcal = num(old.kcal);
+  s.days = obj(old.days); s.sets = obj(old.sets); s.prog = obj(old.prog);
+  // A versão antiga contava treinos em "streak" e não guardava datas: a sequência
+  // recomeça, mas as conquistas que a pessoa já tinha continuam.
+  s.best = num('best' in old ? old.best : old.streak);
+  s.star = 'star' in old ? !!old.star : s.workouts >= 60;
+  return s;
+}
+function saveStats() {
+  try { localStorage.setItem('cali_stats', JSON.stringify(stats)); } catch (e) { /* sem espaço ou bloqueado */ }
+}
+function dayKey(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function daysAgo(n, from = new Date()) {
+  return new Date(from.getFullYear(), from.getMonth(), from.getDate() - n);
+}
+// Dias seguidos com treino. Hoje ainda sem treino não quebra a sequência.
+function streak() {
+  let n = 0, i = stats.days[dayKey(daysAgo(0))] ? 0 : 1;
+  while (stats.days[dayKey(daysAgo(i))]) { n++; i++; }
+  return n;
+}
+function allProgramsDone() {
+  return PROGRAMS.every(p => p.plan.every((_, i) => stats.prog[`${p.id}-${i}`]));
+}
 
 /* ════════════════════════════════
    SPLASH
@@ -837,17 +885,20 @@ function setTodayLabel() {
   document.getElementById('today-label').textContent = days[new Date().getDay()].toUpperCase();
 }
 function updateHomeStats() {
-  document.getElementById('h-streak').textContent = stats.streak;
+  document.getElementById('h-streak').textContent = streak();
   document.getElementById('h-wkt').textContent    = stats.workouts;
   document.getElementById('h-kcal').textContent   = stats.kcal;
 }
 function buildWeekRow() {
   const labels = ['D','S','T','Q','Q','S','S'];
-  document.getElementById('week-row').innerHTML = labels.map((l,i) => `
+  const today  = new Date().getDay();
+  document.getElementById('week-row').innerHTML = labels.map((l,i) => {
+    const done = stats.days[dayKey(daysAgo(today - i))] > 0;
+    return `
     <div class="week-day">
       <div class="week-lbl">${l}</div>
-      <div class="week-dot${stats.weekly[i]>0?' done':''}">${stats.weekly[i]>0?'✓':''}</div>
-    </div>`).join('');
+      <div class="week-dot${done?' done':''}">${done?'✓':''}</div>
+    </div>`; }).join('');
 }
 
 /* ════════════════════════════════
@@ -973,16 +1024,16 @@ function buildPrograms() {
       <div class="prog-body">
         <div style="font-size:14px;color:#C0C0D8;line-height:1.65;margin-bottom:14px;">${p.desc}</div>
         <div style="margin-bottom:14px;">
-          ${p.plan.map(d => `
-            <div class="day-pill">
+          ${p.plan.map((d,i) => `
+            <button class="day-pill" onclick="startProgramDay(${p.id},${i})">
               <span style="color:${p.color};font-family:'Bebas Neue',sans-serif;font-size:16px;">${d.day}</span>
               <span style="color:var(--text);">${d.name}</span>
-              <span style="color:var(--muted);font-size:11px;">(${d.exIds.length} ex)</span>
-            </div>`).join('')}
+              <span style="color:var(--muted);font-size:11px;">(${d.exIds.length} ex)${stats.prog[`${p.id}-${i}`]?' ✓':''}</span>
+            </button>`).join('')}
         </div>
         <div style="display:flex;gap:10px;">
           <button class="btn" style="background:linear-gradient(135deg,${p.color},${p.color}bb);box-shadow:0 4px 20px ${p.color}44;flex:2;"
-            onclick="startWorkoutFromIds(${JSON.stringify(p.plan[0].exIds)},75)">
+            onclick="startProgramDay(${p.id},0)">
             ▶ COMEÇAR DIA 1
           </button>
         </div>
@@ -997,13 +1048,23 @@ function startWorkout(key) {
   const w = WORKOUTS[key];
   startWorkoutFromIds(w.exIds, w.rest);
 }
-function startWorkoutFromIds(ids, rest) {
-  activeWkt = { exs: ids.map(id => EX.find(e => e.id === id)), rest };
-  wStep=0; wSet=1; wTimer=0;
+function startProgramDay(progId, i) {
+  const p = PROGRAMS.find(x => x.id === progId);
+  startWorkoutFromIds(p.plan[i].exIds, 75, `${progId}-${i}`);
+}
+// O tempo vem do relógio: com a tela apagada o navegador atrasa o setInterval.
+function tickWorkout() {
+  wTimer = Math.floor((Date.now() - wStart) / 1000);
+  document.getElementById('w-timer').textContent = fmt(wTimer);
+}
+function startWorkoutFromIds(ids, rest, prog = null) {
+  activeWkt = { exs: ids.map(id => EX.find(e => e.id === id)), rest, prog };
+  wStep=0; wSet=1; wStart=Date.now();
   document.getElementById('workout-screen').style.display = 'block';
   document.getElementById('app').style.display            = 'none';
   clearInterval(wIv);
-  wIv = setInterval(() => { wTimer++; document.getElementById('w-timer').textContent = fmt(wTimer); }, 1000);
+  wIv = setInterval(tickWorkout, 1000);
+  tickWorkout();
   renderStep();
 }
 function renderStep() {
@@ -1038,37 +1099,48 @@ function prevStep() {
   else if (wStep > 0) { wStep--; wSet=3; renderStep(); }
 }
 function showRest(secs) {
-  rTotal = secs;
-  let t = secs;
+  const end = Date.now() + secs*1000;
   const overlay = document.getElementById('rest-overlay');
   const rc      = document.getElementById('rest-count');
   const rb      = document.getElementById('rest-bar');
   overlay.classList.add('show');
-  rc.textContent = t;
+  rc.textContent = secs;
   rb.style.width = '100%';
   clearInterval(rIv);
-  rIv = setInterval(() => {
-    t--;
+  rTick = () => {
+    const t = Math.max(0, Math.ceil((end - Date.now()) / 1000));
     rc.textContent = t;
     rb.style.width = ((t/secs)*100) + '%';
-    if (t <= 0) { clearInterval(rIv); overlay.classList.remove('show'); renderStep(); }
-  }, 1000);
+    if (t <= 0) skipRest();
+  };
+  rIv = setInterval(rTick, 1000);
 }
+// Ao voltar para o app, acerta os dois relógios na hora.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  if (wIv) tickWorkout();
+  if (rTick) rTick();
+});
 function skipRest() {
-  clearInterval(rIv);
+  clearInterval(rIv); rTick = null;
   document.getElementById('rest-overlay').classList.remove('show');
   renderStep();
 }
 function finishWorkout() {
-  clearInterval(wIv);
+  tickWorkout();
+  clearInterval(wIv); wIv = null;
   const mins  = Math.round(wTimer/60);
   const kc    = activeWkt.exs.reduce((a,e)=>a+e.kcal*3,0);
   stats.workouts++;
   stats.minutes += mins;
   stats.kcal    += kc;
-  stats.streak++;
-  stats.weekly[new Date().getDay()]++;
-  localStorage.setItem('cali_stats', JSON.stringify(stats));
+  const today = dayKey(new Date());
+  stats.days[today] = (stats.days[today] || 0) + 1;
+  activeWkt.exs.forEach(e => { stats.sets[e.cat] = (stats.sets[e.cat] || 0) + 3; });
+  if (activeWkt.prog) stats.prog[activeWkt.prog] = 1;
+  stats.best = Math.max(stats.best, streak());
+  stats.star = stats.star || allProgramsDone();
+  saveStats();
   document.getElementById('done-time').textContent = fmt(wTimer);
   document.getElementById('done-exs').textContent  = activeWkt.exs.length;
   document.getElementById('done-kcal').textContent = kc;
@@ -1081,11 +1153,12 @@ function closeDone() {
   nav('home');
   updateHomeStats();
   buildWeekRow();
+  buildPrograms();
   buildProgress();
 }
 function quitWorkout() {
   if (!confirm('Encerrar o treino?')) return;
-  clearInterval(wIv); clearInterval(rIv);
+  clearInterval(wIv); clearInterval(rIv); wIv = null; rTick = null;
   document.getElementById('workout-screen').style.display = 'none';
   document.getElementById('rest-overlay').classList.remove('show');
   document.getElementById('app').style.display = 'flex';
@@ -1096,25 +1169,32 @@ function quitWorkout() {
    PROGRESS
 ════════════════════════════════ */
 function buildProgress() {
-  document.getElementById('p-streak').textContent = stats.streak;
+  document.getElementById('p-streak').textContent = streak();
   document.getElementById('p-wkt').textContent    = stats.workouts;
   document.getElementById('p-min').textContent    = stats.minutes;
 
   const days = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-  const mx = Math.max(...stats.weekly, 1);
-  document.getElementById('week-chart').innerHTML = days.map((d,i) => `
+  const last = [6,5,4,3,2,1,0].map(n => {
+    const d = daysAgo(n);
+    return { lbl: days[d.getDay()], v: stats.days[dayKey(d)] || 0 };
+  });
+  const mx = Math.max(...last.map(x => x.v), 1);
+  document.getElementById('week-chart').innerHTML = last.map(({lbl,v}) => `
     <div class="bar-col">
-      <div class="bar-fill" style="height:${(stats.weekly[i]/mx*90)+5}%;background:${stats.weekly[i]>0?'linear-gradient(180deg,var(--orange),rgba(255,69,0,.3))':'var(--s3)'};"></div>
-      <div class="bar-day">${d}</div>
+      <div class="bar-fill" style="height:${(v/mx*90)+5}%;background:${v>0?'linear-gradient(180deg,var(--orange),rgba(255,69,0,.3))':'var(--s3)'};"></div>
+      <div class="bar-day">${lbl}</div>
     </div>`).join('');
 
   const muscleData = [
-    {n:'Peito',    v:stats.workouts*2, c:'#FF5722'},
-    {n:'Costas',   v:Math.round(stats.workouts*1.5), c:'#A855F7'},
-    {n:'Pernas',   v:stats.workouts*2, c:'#22C55E'},
-    {n:'Core',     v:stats.workouts*3, c:'#EAB308'},
-    {n:'Cardio',   v:stats.workouts,   c:'#EF4444'},
-  ];
+    {n:'Peito',     c:'#FF5722'},
+    {n:'Costas',    c:'#A855F7'},
+    {n:'Lombar',    c:'#F59E0B'},
+    {n:'Pernas',    c:'#22C55E'},
+    {n:'Core',      c:'#EAB308'},
+    {n:'Ombros',    c:'#06B6D4'},
+    {n:'Tríceps',   c:'#6366F1'},
+    {n:'Full Body', c:'#EF4444'},
+  ].map(m => ({...m, v: stats.sets[m.n] || 0}));
   const mxM = Math.max(...muscleData.map(m=>m.v), 1);
   document.getElementById('muscle-bars').innerHTML = muscleData.map(m => `
     <div class="muscle-bar-row">
@@ -1128,13 +1208,13 @@ function buildProgress() {
 
   const achv = [
     {ico:'🌱',name:'Primeiro Passo',   desc:'Complete o 1º treino',        done: stats.workouts>=1},
-    {ico:'🔥',name:'Semana de Fogo',   desc:'7 dias de streak',             done: stats.streak>=7},
+    {ico:'🔥',name:'Semana de Fogo',   desc:'7 dias de streak',             done: stats.best>=7},
     {ico:'💪',name:'Dedicado',         desc:'25 treinos completos',         done: stats.workouts>=25},
     {ico:'⚡',name:'Maratonista',      desc:'500 minutos de treino',        done: stats.minutes>=500},
     {ico:'🏆',name:'Lenda Calistênica',desc:'100 treinos completos',        done: stats.workouts>=100},
-    {ico:'🎯',name:'Mês Perfeito',     desc:'30 dias de streak',            done: stats.streak>=30},
+    {ico:'🎯',name:'Mês Perfeito',     desc:'30 dias de streak',            done: stats.best>=30},
     {ico:'🦁',name:'Warrior',          desc:'Queime 5000 kcal no total',    done: stats.kcal>=5000},
-    {ico:'🌟',name:'All Star',         desc:'Complete todos os programas',   done: stats.workouts>=60},
+    {ico:'🌟',name:'All Star',         desc:'Complete todos os dias dos 3 programas', done: stats.star},
   ];
   document.getElementById('achievements').innerHTML = achv.map(a => `
     <div class="ach-row" style="opacity:${a.done?1:.35};">
@@ -1149,9 +1229,9 @@ function buildProgress() {
 
 function resetStats() {
   if (!confirm('Resetar todo o progresso? Isso não pode ser desfeito.')) return;
-  stats = {streak:0,workouts:0,minutes:0,kcal:0,weekly:[0,0,0,0,0,0,0]};
-  localStorage.setItem('cali_stats', JSON.stringify(stats));
-  updateHomeStats(); buildWeekRow(); buildProgress();
+  stats = emptyStats();
+  saveStats();
+  updateHomeStats(); buildWeekRow(); buildPrograms(); buildProgress();
 }
 
 /* ════════════════════════════════
@@ -1159,6 +1239,13 @@ function resetStats() {
 ════════════════════════════════ */
 function fmt(s) {
   return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+}
+
+// Registra o service worker: o app abre sem internet.
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof window !== 'undefined') {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
 }
 </script>
 </body>
