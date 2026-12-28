@@ -135,6 +135,9 @@ calistenia-pro/
 │
 ├── index.html       ← App completo (HTML + CSS + JS em um arquivo)
 ├── manifest.json    ← Configuração PWA (ícone, nome, cores)
+├── sw.js            ← Service worker (abre sem internet)
+├── icons/           ← Ícone próprio do app (192, 512 e maskable)
+├── docs/screenshots/← Fotos das telas usadas no README
 ├── testes/          ← Testes do progresso e dos cronômetros (node testes/progresso.test.js)
 └── README.md        ← Este arquivo
 ```
@@ -148,7 +151,9 @@ calistenia-pro/
 - **Dark theme** com tons de `#080810`
 - **Accent color:** `#FF4500` (laranja vibrante)
 - **Fontes:** Bebas Neue (títulos) + Barlow (texto)
-- **Imagens reais** via Unsplash (carregam com internet)
+- **Ícone próprio** do app (no repositório, em `icons/`)
+- **Funciona offline:** um service worker guarda o app, que abre sem internet
+- **Imagens reais** via Unsplash (ficam em cache depois da 1ª vez online)
 - Layout **mobile-first**, otimizado para 375–430px de largura
 
 ---
@@ -207,9 +212,11 @@ const WORKOUTS = {
 
 ## 📸 Screenshots
 
-| Home | Exercícios | Treino Ativo | Progresso |
+| Início | Exercícios | Programas | Progresso |
 |------|-----------|--------------|-----------|
-| Dashboard com stats | Lista filtrada | Timer + séries | Gráficos + conquistas |
+| ![Início](docs/screenshots/01-inicio.png) | ![Exercícios](docs/screenshots/02-exercicios.png) | ![Programas](docs/screenshots/03-programas.png) | ![Progresso](docs/screenshots/04-progresso.png) |
+
+> Telas reais do app, em tamanho de celular.
 
 ---
 
@@ -219,7 +226,7 @@ const WORKOUTS = {
 - [ ] Cronômetro Tabata e AMRAP
 - [ ] Planos personalizados pelo usuário
 - [ ] Sincronização na nuvem (Firebase)
-- [ ] Modo offline completo (Service Worker)
+- [x] Modo offline (Service Worker) — o app abre sem internet
 - [ ] Notificações de lembrete de treino
 - [ ] Histórico detalhado por treino
 - [ ] Compartilhar treino com amigos
@@ -228,15 +235,15 @@ const WORKOUTS = {
 
 ## 📄 Licença
 
-MIT License, no arquivo [LICENSE](LICENSE). Vale para o código. As imagens (Unsplash), as fontes (Google Fonts) e o ícone (Icons8) são carregados dos sites deles e seguem as licenças deles.
+MIT License, no arquivo [LICENSE](LICENSE). Vale para o código e para o ícone próprio do app (em `icons/`). As imagens dos exercícios (Unsplash) e as fontes (Google Fonts) são carregadas dos sites deles e seguem as licenças deles.
 
 ---
 
 ## 🙏 Créditos
 
-- **Imagens:** [Unsplash](https://unsplash.com) (licença gratuita)
+- **Imagens dos exercícios:** [Unsplash](https://unsplash.com) (licença gratuita)
 - **Fontes:** [Google Fonts](https://fonts.google.com)
-- **Ícone do app:** [Icons8](https://icons8.com)
+- **Ícone do app:** próprio (no repositório, em `icons/`)
 - **Demais ícones:** Emojis nativos
 
 ---

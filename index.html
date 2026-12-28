@@ -8,6 +8,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>CALISTENIA PRO</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -447,7 +450,7 @@ nav {
       </div>
     </div>
 
-    <div style="font-size:11px;line-height:1.6;color:var(--muted);padding:14px;text-align:center;">Fotos: <a href="https://unsplash.com" target="_blank" rel="noopener" style="color:inherit;">Unsplash</a> · Ícone: <a href="https://icons8.com" target="_blank" rel="noopener" style="color:inherit;">Icons8</a> · Fontes: Bebas Neue e Barlow (licença SIL OFL)</div>
+    <div style="font-size:11px;line-height:1.6;color:var(--muted);padding:14px;text-align:center;">Fotos: <a href="https://unsplash.com" target="_blank" rel="noopener" style="color:inherit;">Unsplash</a> · Fontes: Bebas Neue e Barlow (licença SIL OFL)</div>
   </div>
 
   <!-- ══ EXERCISES ══ -->
@@ -1236,6 +1239,13 @@ function resetStats() {
 ════════════════════════════════ */
 function fmt(s) {
   return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+}
+
+// Registra o service worker: o app abre sem internet.
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof window !== 'undefined') {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
 }
 </script>
 </body>
